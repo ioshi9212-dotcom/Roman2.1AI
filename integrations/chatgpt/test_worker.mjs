@@ -59,3 +59,71 @@ test('path traversal and forged identity arguments are rejected',async()=>{
   }
   assert.equal(forwarded,2);
 });
+
+// The deployed edge runtime accepts only follow/manual. Native Node fetch
+// also accepts error, so the regression tests must enforce the real host rule.
+const edgeFetch = handler => async (url,options={}) => {
+  if (!['follow','manual'].includes(options.redirect)) throw new Error('Invalid redirect value');
+  assert.equal(options.redirect,'manual','Signed upstream requests must never follow redirects');
+  return handler(url,options);
+};
+
+test('connectionStatus and health work with the edge redirect policy',async()=>{
+  let calls=0;
+  globalThis.fetch=edgeFetch(async(url,options)=>{
+    calls++;
+    if(url.endsWith('/__roman21__/status')) return status();
+    assert.equal(url,'https://roman21ai-yumikofv.mia0.amvera.tech/health');
+    assert.equal(options.method,'GET');
+    assert(options.headers['x-roman21-signature']);
+    return new Response('{"ok":true}',{headers:{'x-roman21-transport':'1'}});
+  });
+  for(const name of ['connectionStatus','health']){
+    const r=await(await worker.fetch(rpc('tools/call',{name,arguments:{}}),env)).json();
+    assert.equal(r.result.isError,false,JSON.stringify(r));
+    const value=JSON.parse(r.result.content[0].text);
+    if(name==='connectionStatus') assert.equal(value.upstream.ready,true);
+    else assert.deepEqual(value,{ok:true});
+  }
+  assert.equal(calls,3);
+});
+
+test('status redirects are reported and block forwarding to the engine',async()=>{
+  for(const code of [301,302,303,307,308]){
+    let calls=0;
+    globalThis.fetch=edgeFetch(async url=>{
+      calls++;
+      assert(url.endsWith('/__roman21__/status'));
+      return new Response(null,{status:code,headers:{location:'https://unexpected.example/status'}});
+    });
+    for(const name of ['connectionStatus','health']){
+      const r=await(await worker.fetch(rpc('tools/call',{name,arguments:{}}),env)).json();
+      assert.equal(r.result.isError,true);
+      assert.equal(JSON.parse(r.result.content[0].text).error,`UPSTREAM_REDIRECT_BLOCKED: HTTP ${code}`);
+    }
+    assert.equal(calls,2,'Only the status probes may be sent');
+  }
+});
+
+test('signed GET and POST redirects never forward headers or bodies to a redirect target',async()=>{
+  for(const code of [301,302,303,307,308]){
+    for(const [name,args,method] of [
+      ['health',{},'GET'],
+      ['createNovelDraft',{novel_id:'redirect_probe',title:'Mock-only test'},'POST'],
+    ]){
+      let calls=0;
+      globalThis.fetch=edgeFetch(async(url,options)=>{
+        calls++;
+        assert(url.startsWith('https://roman21ai-yumikofv.mia0.amvera.tech/'));
+        if(url.endsWith('/__roman21__/status')) return status();
+        assert.equal(options.method,method);
+        assert(options.headers['x-roman21-signature']);
+        return new Response(null,{status:code,headers:{location:'https://unexpected.example/collect'}});
+      });
+      const r=await(await worker.fetch(rpc('tools/call',{name,arguments:args}),env)).json();
+      assert.equal(r.result.isError,true);
+      assert.equal(JSON.parse(r.result.content[0].text).error,`UPSTREAM_REDIRECT_BLOCKED: HTTP ${code}`);
+      assert.equal(calls,2,'One status probe and one original engine request only');
+    }
+  }
+});

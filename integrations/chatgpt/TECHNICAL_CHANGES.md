@@ -149,3 +149,28 @@ tools did not load into the authoring chat, so an actual authenticated
 ChatGPT tool invocation and physical iOS/Android use remain unverified.
 Start a new ChatGPT chat, select Roman2.1AI, complete Connect if offered, and
 call `connectionStatus` before beginning a player novel.
+
+## Transport compatibility correction: redirect handling
+
+The first native ChatGPT calls to both `connectionStatus` and `health` failed
+with `INVALID_ARGUMENT: Invalid redirect value`. The edge host accepts only
+`follow` and `manual`; the initial gateway incorrectly used `error`, which
+Node's native fetch accepts. The initial mocked local tests did not reproduce
+that host restriction. This was a gateway compatibility bug, not evidence of
+an engine or authentication failure.
+
+Both upstream fetches now use `redirect: 'manual'`. Every response is checked
+for HTTP 3xx immediately after fetch, before reading a body or checking the
+signed-transport marker. Redirects return the explicit transport error
+`UPSTREAM_REDIRECT_BLOCKED: HTTP <status>`; no redirect is followed and signed
+headers and request bodies are never sent to the redirect destination.
+
+Three regression tests reproduce the edge host's allowed redirect values,
+exercise successful `connectionStatus` and signed `health`, and reject
+301/302/303/307/308 for the status probe and signed GET/POST operations.
+They failed against the old gateway and pass after this correction. All
+eight gateway tests pass. Production checks use read-only tools only.
+
+Only the gateway, its tests and this technical record changed. Historical
+engine files, auth keys, permissions, tool schemas, original prompts, runtime
+contracts, stored novels, sessions, memory and saves were not edited.

@@ -9,8 +9,13 @@ const digest = async text => hex(await crypto.subtle.digest('SHA-256',encoder.en
 const result = (value,isError=false) => ({content:[{type:'text',text:JSON.stringify(value)}],isError});
 const statusTool = {name:'connectionStatus',description:'Check the cloud gateway and Amvera transport readiness without creating a novel or turn.',inputSchema:{type:'object',properties:{},additionalProperties:false},annotations:{readOnlyHint:true,destructiveHint:false,openWorldHint:false}};
 
+function rejectUpstreamRedirect(response) {
+  if (response.status>=300 && response.status<400) throw new Error(`UPSTREAM_REDIRECT_BLOCKED: HTTP ${response.status}`);
+}
+
 async function upstreamStatus() {
-  const r = await fetch(UPSTREAM+'/__roman21__/status',{redirect:'error',signal:AbortSignal.timeout(15000)});
+  const r = await fetch(UPSTREAM+'/__roman21__/status',{redirect:'manual',signal:AbortSignal.timeout(15000)});
+  rejectUpstreamRedirect(r);
   if (!r.ok) return {ready:false,reason:'Amvera has not deployed the signed transport yet',upstream_status:r.status};
   const value = await r.json();
   return {ready:value.transport_version==='1',...value};
@@ -46,7 +51,8 @@ async function invoke(op,args,subject,env) {
   headers['x-roman21-timestamp']=timestamp;
   headers['x-roman21-nonce']=nonce;
   headers['x-roman21-signature']=b64url(new Uint8Array(await crypto.subtle.sign('Ed25519',key,encoder.encode(canonical))));
-  const response=await fetch(UPSTREAM+path,{method:op.method,headers,body:body||undefined,redirect:'error',signal:AbortSignal.timeout(55000)});
+  const response=await fetch(UPSTREAM+path,{method:op.method,headers,body:body||undefined,redirect:'manual',signal:AbortSignal.timeout(55000)});
+  rejectUpstreamRedirect(response);
   // Refuse an unprotected historical server. A 200 from an old deployment
   // must never silently masquerade as authenticated session isolation.
   if (response.headers.get('x-roman21-transport')!=='1') throw new Error('AMVERA_TRANSPORT_NOT_DEPLOYED: deploy integrations.chatgpt.amvera:app before gameplay');
