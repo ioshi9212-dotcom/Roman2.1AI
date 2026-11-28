@@ -6,7 +6,7 @@ const b64url = bytes => btoa(String.fromCharCode(...bytes)).replaceAll('+','-').
 const unb64url = text => Uint8Array.from(atob(text.replaceAll('-','+').replaceAll('_','/')), c=>c.charCodeAt(0));
 const hex = bytes => [...new Uint8Array(bytes)].map(x=>x.toString(16).padStart(2,'0')).join('');
 const digest = async text => hex(await crypto.subtle.digest('SHA-256',encoder.encode(text)));
-const result = (value,isError=false) => ({content:[{type:'text',text:JSON.stringify(value)}],isError});
+const result = (value,isError=false,structured=false) => ({content:[{type:'text',text:JSON.stringify(value)}],...(structured&&!isError?{structuredContent:value}:{}),isError});
 const statusTool = {name:'connectionStatus',description:'Check the cloud gateway and Amvera transport readiness without creating a novel or turn.',inputSchema:{type:'object',properties:{},additionalProperties:false},annotations:{readOnlyHint:true,destructiveHint:false,openWorldHint:false}};
 
 function rejectUpstreamRedirect(response) {
@@ -59,7 +59,9 @@ async function invoke(op,args,subject,env) {
   const text=await response.text();
   let value;
   try {value=JSON.parse(text);} catch {throw new Error('Invalid upstream JSON response');}
-  return result(value,!response.ok);
+  const chunk=Boolean(op.tool.outputSchema);
+  if(response.ok && chunk && (!value || typeof value.content!=='string' || !value.content.length || value.chunk_index!==args.chunk_index || !Number.isInteger(value.chunk_count) || value.chunk_count<=args.chunk_index)) throw new Error('UPSTREAM_CHUNK_INVALID: expected complete nonempty content and matching chunk metadata');
+  return result(value,!response.ok,chunk);
 }
 
 export default {

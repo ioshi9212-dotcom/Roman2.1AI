@@ -184,3 +184,20 @@ preserved local engine byte-for-byte. This supersedes the earlier native-call
 verification limitation above; physical iOS/Android testing remains unverified.
 No production novel, draft, session, memory, turn or audit was created or changed.
 The same private plugin identity and version 1.0.1 were retained.
+
+## Chunk serialization compatibility
+
+Ordinary ChatGPT was reported to show `{}` for valid runtime chunks while
+preserving out-of-range errors. Work's native calls returned complete chunks,
+so a universal server failure was not reproduced. The previous gateway had
+only TextContent containing serialized JSON and no declared chunk output schema.
+All five chunk readers now explicitly declare the full content string and
+metadata in outputSchema, and return the identical original object as both
+structuredContent and serialized TextContent (MCP backwards compatibility).
+Additional fields are preserved. No chunk text, chunk boundary, read order,
+engine file or game contract is changed. Empty/mismatched HTTP-success chunks
+produce UPSTREAM_CHUNK_INVALID; real HTTP errors retain their original details.
+Regression tests cover all five readers, large Cyrillic/emoji payloads, exact
+round trips in both representations, empty chunks and the out-of-range error.
+This addresses client serialization compatibility; it does not assert that
+an undocumented client size limit was the root cause.

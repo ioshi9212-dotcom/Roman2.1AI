@@ -118,6 +118,66 @@
         "readOnlyHint": true,
         "destructiveHint": false,
         "openWorldHint": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "content": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Complete original chunk text, without truncation or summarization."
+          },
+          "chunk_index": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "chunk_count": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "all_chunks_read": {
+            "type": "boolean"
+          },
+          "session_id": {
+            "type": "string"
+          },
+          "character_id": {
+            "type": "string"
+          },
+          "read_id": {
+            "type": "string"
+          },
+          "packet_id": {
+            "type": "string"
+          },
+          "audit_id": {
+            "type": "string"
+          },
+          "source_type": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "next_chunk_index": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "content",
+          "chunk_index",
+          "chunk_count"
+        ],
+        "additionalProperties": true
       }
     }
   },
@@ -522,6 +582,66 @@
         "readOnlyHint": false,
         "destructiveHint": false,
         "openWorldHint": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "content": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Complete original chunk text, without truncation or summarization."
+          },
+          "chunk_index": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "chunk_count": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "all_chunks_read": {
+            "type": "boolean"
+          },
+          "session_id": {
+            "type": "string"
+          },
+          "character_id": {
+            "type": "string"
+          },
+          "read_id": {
+            "type": "string"
+          },
+          "packet_id": {
+            "type": "string"
+          },
+          "audit_id": {
+            "type": "string"
+          },
+          "source_type": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "next_chunk_index": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "content",
+          "chunk_index",
+          "chunk_count"
+        ],
+        "additionalProperties": true
       }
     }
   },
@@ -790,6 +910,66 @@
         "readOnlyHint": false,
         "destructiveHint": false,
         "openWorldHint": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "content": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Complete original chunk text, without truncation or summarization."
+          },
+          "chunk_index": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "chunk_count": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "all_chunks_read": {
+            "type": "boolean"
+          },
+          "session_id": {
+            "type": "string"
+          },
+          "character_id": {
+            "type": "string"
+          },
+          "read_id": {
+            "type": "string"
+          },
+          "packet_id": {
+            "type": "string"
+          },
+          "audit_id": {
+            "type": "string"
+          },
+          "source_type": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "next_chunk_index": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "content",
+          "chunk_index",
+          "chunk_count"
+        ],
+        "additionalProperties": true
       }
     }
   },
@@ -903,6 +1083,66 @@
         "readOnlyHint": false,
         "destructiveHint": false,
         "openWorldHint": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "content": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Complete original chunk text, without truncation or summarization."
+          },
+          "chunk_index": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "chunk_count": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "all_chunks_read": {
+            "type": "boolean"
+          },
+          "session_id": {
+            "type": "string"
+          },
+          "character_id": {
+            "type": "string"
+          },
+          "read_id": {
+            "type": "string"
+          },
+          "packet_id": {
+            "type": "string"
+          },
+          "audit_id": {
+            "type": "string"
+          },
+          "source_type": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "next_chunk_index": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "content",
+          "chunk_index",
+          "chunk_count"
+        ],
+        "additionalProperties": true
       }
     }
   },
@@ -1037,6 +1277,66 @@
         "readOnlyHint": false,
         "destructiveHint": false,
         "openWorldHint": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "content": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Complete original chunk text, without truncation or summarization."
+          },
+          "chunk_index": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "chunk_count": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "all_chunks_read": {
+            "type": "boolean"
+          },
+          "session_id": {
+            "type": "string"
+          },
+          "character_id": {
+            "type": "string"
+          },
+          "read_id": {
+            "type": "string"
+          },
+          "packet_id": {
+            "type": "string"
+          },
+          "audit_id": {
+            "type": "string"
+          },
+          "source_type": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "next_chunk_index": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "content",
+          "chunk_index",
+          "chunk_count"
+        ],
+        "additionalProperties": true
       }
     }
   },

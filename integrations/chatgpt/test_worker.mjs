@@ -127,3 +127,45 @@ test('signed GET and POST redirects never forward headers or bodies to a redirec
     }
   }
 });
+
+const chunkCases=[
+ ['getRuntimeChunk',{chunk_index:0}],
+ ['getNovelReadChunk',{read_id:'read',chunk_index:0}],
+ ['getTurnPacketChunk',{session_id:'s',packet_id:'p',chunk_index:0}],
+ ['getCharacterBundleChunk',{session_id:'s',character_id:'c',read_id:'r',chunk_index:0}],
+ ['getAuditSnapshotChunk',{session_id:'s',audit_id:'a',chunk_index:0}],
+];
+test('all five chunk tools declare content in their output schema',async()=>{
+ const response=await(await worker.fetch(rpc('tools/list'),env)).json();
+ for(const [name] of chunkCases){
+  const schema=response.result.tools.find(t=>t.name===name).outputSchema;
+  assert.equal(schema.properties.content.type,'string');
+  assert(schema.required.includes('content'));
+  assert.equal(schema.additionalProperties,true);
+ }
+});
+test('large original chunk is identical in structuredContent and TextContent for all five readers',async()=>{
+ const original={content:'{"partial":"Русский текст 😀\\n'.repeat(800),chunk_index:0,chunk_count:6,all_chunks_read:false,extra_original_field:'retained'};
+ for(const [name,args] of chunkCases){
+  globalThis.fetch=edgeFetch(async url=>url.endsWith('/__roman21__/status')?status():new Response(JSON.stringify(original),{headers:{'x-roman21-transport':'1'}}));
+  const response=await(await worker.fetch(rpc('tools/call',{name,arguments:args}),env)).json();
+  assert.equal(response.result.isError,false);
+  assert.deepEqual(response.result.structuredContent,original);
+  assert.deepEqual(JSON.parse(response.result.content[0].text),original);
+ }
+});
+test('empty or mismatched successful chunks fail explicitly; upstream errors stay errors',async()=>{
+ for(const [name,args] of chunkCases){
+  for(const bad of [{},{content:'',chunk_index:0,chunk_count:6},{content:'x',chunk_index:1,chunk_count:6}]){
+   globalThis.fetch=edgeFetch(async url=>url.endsWith('/__roman21__/status')?status():new Response(JSON.stringify(bad),{headers:{'x-roman21-transport':'1'}}));
+   const response=await(await worker.fetch(rpc('tools/call',{name,arguments:args}),env)).json();
+   assert.equal(response.result.isError,true);
+   assert.match(response.result.content[0].text,/UPSTREAM_CHUNK_INVALID/);
+   assert.equal(response.result.structuredContent,undefined);
+  }
+ }
+ globalThis.fetch=edgeFetch(async url=>url.endsWith('/__roman21__/status')?status():new Response('{"detail":"Runtime chunk index out of range"}',{status:404,headers:{'x-roman21-transport':'1'}}));
+ const response=await(await worker.fetch(rpc('tools/call',{name:'getRuntimeChunk',arguments:{chunk_index:6}}),env)).json();
+ assert.equal(response.result.isError,true);
+ assert.equal(JSON.parse(response.result.content[0].text).detail,'Runtime chunk index out of range');
+});

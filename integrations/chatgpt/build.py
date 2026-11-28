@@ -7,6 +7,22 @@ import shutil
 
 ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
+CHUNK_TOOLS = {'getRuntimeChunk', 'getNovelReadChunk', 'getTurnPacketChunk', 'getCharacterBundleChunk', 'getAuditSnapshotChunk'}
+CHUNK_OUTPUT = {
+    'type': 'object',
+    'properties': {
+        'content': {'type': 'string', 'minLength': 1, 'description': 'Complete original chunk text, without truncation or summarization.'},
+        'chunk_index': {'type': 'integer', 'minimum': 0},
+        'chunk_count': {'type': 'integer', 'minimum': 1},
+        'all_chunks_read': {'type': 'boolean'},
+        'session_id': {'type': 'string'}, 'character_id': {'type': 'string'},
+        'read_id': {'type': 'string'}, 'packet_id': {'type': 'string'}, 'audit_id': {'type': 'string'},
+        'source_type': {'type': ['string', 'null']}, 'source_id': {'type': ['string', 'null']},
+        'next_chunk_index': {'type': ['integer', 'null']},
+    },
+    'required': ['content', 'chunk_index', 'chunk_count'],
+    'additionalProperties': True,
+}
 
 
 def build():
@@ -66,6 +82,8 @@ def build():
                          'inputSchema': {'type':'object','properties':properties,'required':list(dict.fromkeys(required)),'additionalProperties':False},
                          'annotations': {'readOnlyHint':readonly,'destructiveHint':name=='rollbackLastTurn','openWorldHint':False}},
             })
+            if name in CHUNK_TOOLS:
+                operations[-1]['tool']['outputSchema'] = CHUNK_OUTPUT
     out = ROOT / 'dist'
     if out.exists():
         shutil.rmtree(out)
