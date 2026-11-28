@@ -1,0 +1,130 @@
+# Roman2.1AI: cloud connection, version 1
+
+## Preserved historical engine
+
+Reference: `ioshi9212-dotcom/roman_ai`, commit
+`1012321022475c20a6622b24f0e06c538fa7cbc3`.
+All 92 tracked files in `app/`, `gpt/`, `runtime/`, `state_templates/`, and
+`tests/` match that reference by Git Blob SHA. `preservation.json` records
+the original blob IDs and SHA-256 of every protected file. `build.py` checks
+all SHA-256 values and fails on a change. The original repository was read
+only; nothing was pushed there.
+
+No gameplay, prompts, Scene Builder, relationships, NPC autonomy, memory,
+chronology, chunk sequence, turn commits, audit gates, recovery, or rollback
+logic was changed. Pre-existing runtime compatibility replacements and
+pre-existing differences between contracts remain exactly as in the reference.
+Even references to Railway inside historical instructions remain untouched.
+The reference commit is the provenance criterion; the new transport does not
+claim to freeze the current ChatGPT model or reproduce historical model output.
+
+## Technical changes only
+
+* Added `integrations/chatgpt/`: authenticated remote MCP gateway, signed HTTP
+  authorization wrapper, ownership records, protocol tests, and build tooling.
+* Changed only the Amvera run target in `amvera.yml` from `app.main:app` to
+  `integrations.chatgpt.amvera:app`. The latter mounts the original app.
+* Added `cryptography>=46,<51` to root dependencies for Ed25519 verification.
+* Added `.openai/hosting.json` for the private cloud MCP gateway. The engine
+  and novel data continue running on the existing Amvera service at
+  `https://roman21ai-yumikofv.mia0.amvera.tech`.
+* Added `.gitignore` for builds, temporary tests, caches and private keys.
+
+## Protocol mapping
+
+`openapi.snapshot.json` is the complete live OpenAPI inspected before changes.
+`operations.json` records the exact transport mapping. MCP exposes the 27
+historical `openapi.yaml` Actions, `getSessionContextStats`, and the technical
+read-only `connectionStatus`: 29 tools total. Bodies are forwarded with the
+same fields and string values. Player input, scene text, JSON-in-string draft
+sections, extracted memory and relationship fields are never edited.
+
+The HTTP-only bulk/direct endpoints excluded from the historical Actions
+schema remain excluded from the MCP catalog, including chunk batches and
+oversized direct character reads. Their source routes were not removed.
+Memory, chronology, relations and repairs use the original packet/commit
+contracts, not newly invented stand-alone mechanics.
+
+No gateway automatic retry or commit cache changes engine semantics. Exact
+retries use the historical behavior: duplicate prepare reuses the packet;
+duplicate commit can be rejected by the original engine without adding a turn.
+
+## Authentication and isolation
+
+1. The private Site authenticates ChatGPT users and authorizes access to the
+   gateway. The gateway trusts only the platform-injected Site-scoped identity,
+   never a tool argument containing a user identity.
+2. Each upstream request is Ed25519-signed over the method, exact encoded
+   request target, timestamp, nonce, subject and SHA-256 of the raw body.
+3. The Amvera wrapper rejects missing, expired, tampered or replayed requests.
+   Public routes are limited to GET health, OpenAPI schema and transport status.
+4. A separate SQLite database in `/data/roman21_transport/access.sqlite`
+   binds novels, drafts, sessions and global novel-read IDs to authenticated
+   subjects. All session descendants inherit the session ownership check.
+   Novel lists are filtered by ownership. Knowing another session ID grants no
+   access. Novel-ID collisions cannot overwrite another user's data.
+5. No gameplay request is sent unless the signed Amvera transport reports
+   ready. Missing deployment fails closed; the old public API is never used
+   as an unauthenticated fallback.
+
+The private signing key is stored only as the gateway runtime secret
+`ROMAN21_SIGNING_KEY`, PKCS#8 DER base64url. Source contains only the raw
+Ed25519 public key in `public-key.txt`. Do not deploy `app.main:app` directly,
+because doing so bypasses the authorization boundary. Keep Site access private.
+Back up both the original data and the separate transport SQLite database.
+
+## Existing sessions
+
+Unowned legacy data is NOT claimable through ChatGPT merely by supplying an
+ID. After verifying the actual owner, an Amvera administrator can assign it:
+
+```sh
+python -m integrations.chatgpt.assign_legacy --subject EXACT_SITE_SCOPED_USER_ID --kind session --id EXISTING_SESSION_ID
+```
+
+Use `connectionStatus` to obtain the signed-in caller's Site-scoped ID.
+The command changes only access metadata and refuses to overwrite another
+owner. Assign novel/draft separately if needed. It does not clone a session,
+reset turns or modify narrative state. Do not expose this command as an MCP tool.
+
+## Build, tests and deployment
+
+```sh
+python integrations/chatgpt/build.py
+node --test integrations/chatgpt/test_worker.mjs
+python -m pytest -q integrations/chatgpt/test_transport.py
+python -m pytest -q tests --import-mode=importlib
+```
+
+Validated with the historical FastAPI 0.116.1 and Pydantic 2.11.7.
+All 119 original tests passed. Five gateway tests and five signed-boundary
+tests passed with temporary data. These cover draft creation, all chunks,
+session creation, exact input preservation, incomplete packet rejection,
+commit, duplicate refusal, rollback, runtime equality, signatures, replay,
+cross-user reads/writes and denial of legacy ownership claims.
+
+Deploy the updated Roman2.1AI source on the existing Amvera project and retain
+the `/data` persistent mount. The updated `amvera.yml` selects the wrapper;
+no secret needs to be entered into Amvera. Check GET `/__roman21__/status`
+for `transport_version=1`, then anonymous GET `/novels` must return 401.
+Publish the cloud gateway from its tracked Site source, preserving the same
+private Site and provisioned plugin identity. Install its canonical plugin,
+add the bundled original instructions, and verify `connectionStatus` from chat.
+
+## Platform limits
+
+The connection is remote HTTPS, with no stdio, localhost, tunnel, local
+executor, desktop hooks or user computer dependency. The plugin contains no
+restriction to Codex or Desktop. OpenAI documents plugin use in Chat and Work
+on web and mobile, subject to account/workspace access. Custom MCP connection
+setup is web-only in the Help Center documentation. Real iOS and Android
+client runs require those clients and were not performed in this environment.
+
+Sources checked during development:
+https://learn.chatgpt.com/docs/plugins
+https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt
+
+MCP/tool approvals, current model behavior and platform content limits remain
+controlled by ChatGPT. A plugin cannot guarantee identical historical text
+generation or bypass platform restrictions. This does not justify changing
+the preserved engine contracts.

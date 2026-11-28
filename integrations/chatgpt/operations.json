@@ -1,0 +1,1273 @@
+[
+  {
+    "name": "health",
+    "path": "/health",
+    "method": "GET",
+    "parameters": [],
+    "bodyKeys": [],
+    "tool": {
+      "name": "health",
+      "description": "Health Uses the preserved Roman2.1AI engine on Amvera.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    }
+  },
+  {
+    "name": "getSessionContextStats",
+    "path": "/sessions/{session_id}/context-stats",
+    "method": "GET",
+    "parameters": [
+      {
+        "name": "session_id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "title": "Session Id"
+        }
+      }
+    ],
+    "bodyKeys": [],
+    "tool": {
+      "name": "getSessionContextStats",
+      "description": "Session Context Stats Get Uses the preserved Roman2.1AI engine on Amvera.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "title": "Session Id"
+          }
+        },
+        "required": [
+          "session_id"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    }
+  },
+  {
+    "name": "getRuntime",
+    "path": "/runtime",
+    "method": "GET",
+    "parameters": [],
+    "bodyKeys": [],
+    "tool": {
+      "name": "getRuntime",
+      "description": "Runtime Get Uses the preserved Roman2.1AI engine on Amvera.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    }
+  },
+  {
+    "name": "getRuntimeChunk",
+    "path": "/runtime/{chunk_index}",
+    "method": "GET",
+    "parameters": [
+      {
+        "name": "chunk_index",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "integer",
+          "title": "Chunk Index"
+        }
+      }
+    ],
+    "bodyKeys": [],
+    "tool": {
+      "name": "getRuntimeChunk",
+      "description": "Read one original runtime chunk. Read all indices before novel creation; do not summarize or truncate. Uses the preserved Roman2.1AI engine on Amvera.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "chunk_index": {
+            "type": "integer",
+            "title": "Chunk Index"
+          }
+        },
+        "required": [
+          "chunk_index"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    }
+  },
+  {
+    "name": "createNovelDraft",
+    "path": "/novel-drafts",
+    "method": "POST",
+    "parameters": [],
+    "bodyKeys": [
+      "novel_id",
+      "title",
+      "version"
+    ],
+    "tool": {
+      "name": "createNovelDraft",
+      "description": "Create the novel draft only after the player explicitly says подтверждаю, after reading the full runtime. Uses the preserved Roman2.1AI engine on Amvera.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "novel_id": {
+            "type": "string",
+            "title": "Novel Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "version": {
+            "type": "integer",
+            "title": "Version",
+            "default": 1
+          }
+        },
+        "required": [
+          "novel_id",
+          "title"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    }
+  },
+  {
+    "name": "saveNovelDraftSection",
+    "path": "/novel-drafts/{draft_id}/sections",
+    "method": "POST",
+    "parameters": [
+      {
+        "name": "draft_id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "title": "Draft Id"
+        }
+      }
+    ],
+    "bodyKeys": [
+      "section_name",
+      "section_json"
+    ],
+    "tool": {
+      "name": "saveNovelDraftSection",
+      "description": "Novel Draft Section Save Uses the preserved Roman2.1AI engine on Amvera.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "draft_id": {
+            "type": "string",
+            "title": "Draft Id"
+          },
+          "section_name": {
+            "type": "string",
+            "title": "Section Name"
+          },
+          "section_json": {
+            "type": "string",
+            "title": "Section Json"
+          }
+        },
+        "required": [
+          "draft_id",
+          "section_name",
+          "section_json"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    }
+  },
+  {
+    "name": "getNovelDraftStatus",
+    "path": "/novel-drafts/{draft_id}",
+    "method": "GET",
+    "parameters": [
+      {
+        "name": "draft_id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "title": "Draft Id"
+        }
+      }
+    ],
+    "bodyKeys": [],
+    "tool": {
+      "name": "getNovelDraftStatus",
+      "description": "Novel Draft Status Get Uses the preserved Roman2.1AI engine on Amvera.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "draft_id": {
+            "type": "string",
+            "title": "Draft Id"
+          }
+        },
+        "required": [
+          "draft_id"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    }
+  },
+  {
+    "name": "finalizeNovelDraft",
+    "path": "/novel-drafts/{draft_id}/finalize",
+    "method": "POST",
+    "parameters": [
+      {
+        "name": "draft_id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "title": "Draft Id"
+        }
+      }
+    ],
+    "bodyKeys": [],
+    "tool": {
+      "name": "finalizeNovelDraft",
+      "description": "Novel Draft Finalize Uses the preserved Roman2.1AI engine on Amvera.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "draft_id": {
+            "type": "string",
+            "title": "Draft Id"
+          }
+        },
+        "required": [
+          "draft_id"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    }
+  },
+  {
+    "name": "prepareDraftRead",
+    "path": "/novel-drafts/{draft_id}/read",
+    "method": "POST",
+    "parameters": [
+      {
+        "name": "draft_id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "title": "Draft Id"
+        }
+      }
+    ],
+    "bodyKeys": [],
+    "tool": {
+      "name": "prepareDraftRead",
+      "description": "Novel Draft Read Prepare Uses the preserved Roman2.1AI engine on Amvera.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "draft_id": {
+            "type": "string",
+            "title": "Draft Id"
+          }
+        },
+        "required": [
+          "draft_id"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    }
+  },
+  {
+    "name": "createSessionFromDraft",
+    "path": "/novel-drafts/{draft_id}/session",
+    "method": "POST",
+    "parameters": [
+      {
+        "name": "draft_id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "title": "Draft Id"
+        }
+      }
+    ],
+    "bodyKeys": [],
+    "tool": {
+      "name": "createSessionFromDraft",
+      "description": "Novel Draft Session Create Uses the preserved Roman2.1AI engine on Amvera.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "draft_id": {
+            "type": "string",
+            "title": "Draft Id"
+          }
+        },
+        "required": [
+          "draft_id"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    }
+  },
+  {
+    "name": "saveDraftToLibrary",
+    "path": "/novel-drafts/{draft_id}/publish",
+    "method": "POST",
+    "parameters": [
+      {
+        "name": "draft_id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "title": "Draft Id"
+        }
+      }
+    ],
+    "bodyKeys": [],
+    "tool": {
+      "name": "saveDraftToLibrary",
+      "description": "Publish a verified draft to the engine novel library only on the player’s explicit request. Uses the preserved Roman2.1AI engine on Amvera.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "draft_id": {
+            "type": "string",
+            "title": "Draft Id"
+          }
+        },
+        "required": [
+          "draft_id"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    }
+  },
+  {
+    "name": "listNovels",
+    "path": "/novels",
+    "method": "GET",
+    "parameters": [],
+    "bodyKeys": [],
+    "tool": {
+      "name": "listNovels",
+      "description": "Novels List Uses the preserved Roman2.1AI engine on Amvera.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    }
+  },
+  {
+    "name": "prepareNovelRead",
+    "path": "/novels/{novel_id}/read",
+    "method": "POST",
+    "parameters": [
+      {
+        "name": "novel_id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "title": "Novel Id"
+        }
+      }
+    ],
+    "bodyKeys": [],
+    "tool": {
+      "name": "prepareNovelRead",
+      "description": "Novel Read Prepare Uses the preserved Roman2.1AI engine on Amvera.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "novel_id": {
+            "type": "string",
+            "title": "Novel Id"
+          }
+        },
+        "required": [
+          "novel_id"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    }
+  },
+  {
+    "name": "getNovelReadChunk",
+    "path": "/novel-reads/{read_id}/{chunk_index}",
+    "method": "GET",
+    "parameters": [
+      {
+        "name": "read_id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "title": "Read Id"
+        }
+      },
+      {
+        "name": "chunk_index",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "integer",
+          "title": "Chunk Index"
+        }
+      }
+    ],
+    "bodyKeys": [],
+    "tool": {
+      "name": "getNovelReadChunk",
+      "description": "Novel Read Chunk Get Uses the preserved Roman2.1AI engine on Amvera.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "read_id": {
+            "type": "string",
+            "title": "Read Id"
+          },
+          "chunk_index": {
+            "type": "integer",
+            "title": "Chunk Index"
+          }
+        },
+        "required": [
+          "read_id",
+          "chunk_index"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    }
+  },
+  {
+    "name": "createSession",
+    "path": "/sessions",
+    "method": "POST",
+    "parameters": [],
+    "bodyKeys": [
+      "novel_id"
+    ],
+    "tool": {
+      "name": "createSession",
+      "description": "Sessions Create Uses the preserved Roman2.1AI engine on Amvera.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "novel_id": {
+            "type": "string",
+            "title": "Novel Id"
+          }
+        },
+        "required": [
+          "novel_id"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    }
+  },
+  {
+    "name": "getSessionPreview",
+    "path": "/sessions/{session_id}/preview",
+    "method": "GET",
+    "parameters": [
+      {
+        "name": "session_id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "title": "Session Id"
+        }
+      }
+    ],
+    "bodyKeys": [],
+    "tool": {
+      "name": "getSessionPreview",
+      "description": "Session Preview Get Uses the preserved Roman2.1AI engine on Amvera.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "title": "Session Id"
+          }
+        },
+        "required": [
+          "session_id"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    }
+  },
+  {
+    "name": "recoverSessionCurrent",
+    "path": "/sessions/{session_id}/recover-current",
+    "method": "POST",
+    "parameters": [
+      {
+        "name": "session_id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "title": "Session Id"
+        }
+      }
+    ],
+    "bodyKeys": [],
+    "tool": {
+      "name": "recoverSessionCurrent",
+      "description": "Technical recovery of current state only when required; then resume the same session. Not a gameplay turn. Uses the preserved Roman2.1AI engine on Amvera.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "title": "Session Id"
+          }
+        },
+        "required": [
+          "session_id"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    }
+  },
+  {
+    "name": "rollbackLastTurn",
+    "path": "/sessions/{session_id}/rollback-last-turn",
+    "method": "POST",
+    "parameters": [
+      {
+        "name": "session_id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "title": "Session Id"
+        }
+      }
+    ],
+    "bodyKeys": [
+      "expected_turn_number",
+      "confirm"
+    ],
+    "tool": {
+      "name": "rollbackLastTurn",
+      "description": "Only after an explicit player request, undo the latest saved turn with exact expected_turn_number and confirm=true. Never guess or automatically roll back. Uses the preserved Roman2.1AI engine on Amvera.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "title": "Session Id"
+          },
+          "expected_turn_number": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Expected Turn Number"
+          },
+          "confirm": {
+            "type": "boolean",
+            "title": "Confirm"
+          }
+        },
+        "required": [
+          "session_id",
+          "expected_turn_number",
+          "confirm"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": false
+      }
+    }
+  },
+  {
+    "name": "getAuditSnapshot",
+    "path": "/sessions/{session_id}/audit-snapshot",
+    "method": "GET",
+    "parameters": [
+      {
+        "name": "session_id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "title": "Session Id"
+        }
+      }
+    ],
+    "bodyKeys": [],
+    "tool": {
+      "name": "getAuditSnapshot",
+      "description": "Audit Snapshot Get Uses the preserved Roman2.1AI engine on Amvera.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "title": "Session Id"
+          }
+        },
+        "required": [
+          "session_id"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    }
+  },
+  {
+    "name": "getAuditSnapshotChunk",
+    "path": "/sessions/{session_id}/audit-snapshot/{audit_id}/{chunk_index}",
+    "method": "GET",
+    "parameters": [
+      {
+        "name": "session_id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "title": "Session Id"
+        }
+      },
+      {
+        "name": "audit_id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "title": "Audit Id"
+        }
+      },
+      {
+        "name": "chunk_index",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "integer",
+          "title": "Chunk Index"
+        }
+      }
+    ],
+    "bodyKeys": [],
+    "tool": {
+      "name": "getAuditSnapshotChunk",
+      "description": "Read one audit-snapshot chunk. Read all indices individually before commitAudit. Uses the preserved Roman2.1AI engine on Amvera.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "title": "Session Id"
+          },
+          "audit_id": {
+            "type": "string",
+            "title": "Audit Id"
+          },
+          "chunk_index": {
+            "type": "integer",
+            "title": "Chunk Index"
+          }
+        },
+        "required": [
+          "session_id",
+          "audit_id",
+          "chunk_index"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    }
+  },
+  {
+    "name": "prepareTurn",
+    "path": "/sessions/{session_id}/turn-packet",
+    "method": "POST",
+    "parameters": [
+      {
+        "name": "session_id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "title": "Session Id"
+        }
+      }
+    ],
+    "bodyKeys": [
+      "user_input"
+    ],
+    "tool": {
+      "name": "prepareTurn",
+      "description": "Prepare the next turn with the exact unmodified player input. Read ALL getTurnPacketChunk chunks individually before writing and committing the scene. Uses the preserved Roman2.1AI engine on Amvera.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "title": "Session Id"
+          },
+          "user_input": {
+            "type": "string",
+            "title": "User Input"
+          }
+        },
+        "required": [
+          "session_id",
+          "user_input"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    }
+  },
+  {
+    "name": "getTurnPacketChunk",
+    "path": "/sessions/{session_id}/turn-packet/{packet_id}/{chunk_index}",
+    "method": "GET",
+    "parameters": [
+      {
+        "name": "session_id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "title": "Session Id"
+        }
+      },
+      {
+        "name": "packet_id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "title": "Packet Id"
+        }
+      },
+      {
+        "name": "chunk_index",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "integer",
+          "title": "Chunk Index"
+        }
+      }
+    ],
+    "bodyKeys": [],
+    "tool": {
+      "name": "getTurnPacketChunk",
+      "description": "Read one lossless turn-packet chunk. Read every index individually, in order; no batch replacement. Uses the preserved Roman2.1AI engine on Amvera.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "title": "Session Id"
+          },
+          "packet_id": {
+            "type": "string",
+            "title": "Packet Id"
+          },
+          "chunk_index": {
+            "type": "integer",
+            "title": "Chunk Index"
+          }
+        },
+        "required": [
+          "session_id",
+          "packet_id",
+          "chunk_index"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    }
+  },
+  {
+    "name": "prepareCharacterBundleRead",
+    "path": "/sessions/{session_id}/characters/{character_id}/read",
+    "method": "POST",
+    "parameters": [
+      {
+        "name": "session_id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "title": "Session Id"
+        }
+      },
+      {
+        "name": "character_id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "title": "Character Id"
+        }
+      }
+    ],
+    "bodyKeys": [],
+    "tool": {
+      "name": "prepareCharacterBundleRead",
+      "description": "Character Bundle Read Prepare Uses the preserved Roman2.1AI engine on Amvera.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "title": "Session Id"
+          },
+          "character_id": {
+            "type": "string",
+            "title": "Character Id"
+          }
+        },
+        "required": [
+          "session_id",
+          "character_id"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    }
+  },
+  {
+    "name": "getCharacterBundleChunk",
+    "path": "/sessions/{session_id}/characters/{character_id}/read/{read_id}/{chunk_index}",
+    "method": "GET",
+    "parameters": [
+      {
+        "name": "session_id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "title": "Session Id"
+        }
+      },
+      {
+        "name": "character_id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "title": "Character Id"
+        }
+      },
+      {
+        "name": "read_id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "title": "Read Id"
+        }
+      },
+      {
+        "name": "chunk_index",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "integer",
+          "title": "Chunk Index"
+        }
+      }
+    ],
+    "bodyKeys": [],
+    "tool": {
+      "name": "getCharacterBundleChunk",
+      "description": "Read one complete-dossier chunk for an offscreen character. Read all chunks before that character acts. Uses the preserved Roman2.1AI engine on Amvera.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "title": "Session Id"
+          },
+          "character_id": {
+            "type": "string",
+            "title": "Character Id"
+          },
+          "read_id": {
+            "type": "string",
+            "title": "Read Id"
+          },
+          "chunk_index": {
+            "type": "integer",
+            "title": "Chunk Index"
+          }
+        },
+        "required": [
+          "session_id",
+          "character_id",
+          "read_id",
+          "chunk_index"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    }
+  },
+  {
+    "name": "getTurnRange",
+    "path": "/sessions/{session_id}/turns",
+    "method": "GET",
+    "parameters": [
+      {
+        "name": "session_id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "title": "Session Id"
+        }
+      },
+      {
+        "name": "start_turn",
+        "in": "query",
+        "required": true,
+        "schema": {
+          "type": "integer",
+          "title": "Start Turn"
+        }
+      },
+      {
+        "name": "end_turn",
+        "in": "query",
+        "required": true,
+        "schema": {
+          "type": "integer",
+          "title": "End Turn"
+        }
+      }
+    ],
+    "bodyKeys": [],
+    "tool": {
+      "name": "getTurnRange",
+      "description": "Turns Get Uses the preserved Roman2.1AI engine on Amvera.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "title": "Session Id"
+          },
+          "start_turn": {
+            "type": "integer",
+            "title": "Start Turn"
+          },
+          "end_turn": {
+            "type": "integer",
+            "title": "End Turn"
+          }
+        },
+        "required": [
+          "session_id",
+          "start_turn",
+          "end_turn"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    }
+  },
+  {
+    "name": "commitTurn",
+    "path": "/sessions/{session_id}/turns",
+    "method": "POST",
+    "parameters": [
+      {
+        "name": "session_id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "title": "Session Id"
+        }
+      }
+    ],
+    "bodyKeys": [
+      "user_input",
+      "scene_output",
+      "extracted"
+    ],
+    "tool": {
+      "name": "commitTurn",
+      "description": "Persist the scene and extracted memory, chronology, relationships and state. Send the same raw user_input used in prepareTurn. Show the scene only after success. Retry only the exact payload. Uses the preserved Roman2.1AI engine on Amvera.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "title": "Session Id"
+          },
+          "user_input": {
+            "type": "string",
+            "title": "User Input"
+          },
+          "scene_output": {
+            "type": "string",
+            "title": "Scene Output"
+          },
+          "extracted": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Extracted"
+          }
+        },
+        "required": [
+          "session_id",
+          "user_input",
+          "scene_output"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    }
+  },
+  {
+    "name": "commitAudit",
+    "path": "/sessions/{session_id}/audit",
+    "method": "POST",
+    "parameters": [
+      {
+        "name": "session_id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "title": "Session Id"
+        }
+      }
+    ],
+    "bodyKeys": [
+      "start_turn",
+      "end_turn",
+      "repairs",
+      "notes"
+    ],
+    "tool": {
+      "name": "commitAudit",
+      "description": "Audit Commit Uses the preserved Roman2.1AI engine on Amvera.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "title": "Session Id"
+          },
+          "start_turn": {
+            "type": "integer",
+            "title": "Start Turn"
+          },
+          "end_turn": {
+            "type": "integer",
+            "title": "End Turn"
+          },
+          "repairs": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Repairs"
+          },
+          "notes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Notes"
+          }
+        },
+        "required": [
+          "session_id",
+          "start_turn",
+          "end_turn"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    }
+  },
+  {
+    "name": "resumeSession",
+    "path": "/sessions/{session_id}/resume",
+    "method": "POST",
+    "parameters": [
+      {
+        "name": "session_id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "title": "Session Id"
+        }
+      }
+    ],
+    "bodyKeys": [],
+    "tool": {
+      "name": "resumeSession",
+      "description": "Resume this exact existing persistent session across chats. Never clone or create a replacement session. Uses the preserved Roman2.1AI engine on Amvera.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "title": "Session Id"
+          }
+        },
+        "required": [
+          "session_id"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    }
+  }
+]
