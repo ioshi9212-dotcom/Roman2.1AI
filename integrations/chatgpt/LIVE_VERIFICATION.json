@@ -13,6 +13,30 @@
   "mcp_oauth_required": true,
   "mcp_service_discovery_http": 401,
   "checked_at_utc": "2026-11-28T14:54:27Z",
-  "chatgpt_native_tool_invocation": "Requires a new chat; tools not loaded in the authoring conversation",
-  "real_ios_android_tested": false
+  "chatgpt_native_tool_invocation": "Verified through the installed Roman2.1AI plugin after the redirect compatibility fix",
+  "real_ios_android_tested": false,
+  "native_chatgpt_checked_at_utc": "2026-11-28T15:19:05Z",
+  "native_chatgpt_checks": {
+    "connectionStatus": {
+      "isError": false,
+      "upstream_ready": true,
+      "ownership": "enforced"
+    },
+    "health": {
+      "isError": false,
+      "ok": true
+    },
+    "getRuntime": {
+      "isError": false,
+      "runtime_version": "1.9.2",
+      "chunk_count": 6
+    },
+    "getRuntimeChunk": {
+      "all_six_read_individually": true,
+      "match_preserved_engine": true
+    }
+  },
+  "redirect_fix_source_commit": "8cdf76739a0e114713955a24a38461ca6bb55fad",
+  "redirect_fix_deployment_id": "appgdep_6b0af07cf8d881918bf80e5ab77c4e81",
+  "live_gameplay_writes_performed": false
 }

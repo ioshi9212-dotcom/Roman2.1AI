@@ -13,6 +13,6 @@
   "installed_confirmed": true,
   "deployment_succeeded": true,
   "site_mcp_provisioned": true,
-  "native_chat_tool_call_verified": false,
+  "native_chat_tool_call_verified": true,
   "ios_android_device_tested": false
 }

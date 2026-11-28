@@ -174,3 +174,13 @@ eight gateway tests pass. Production checks use read-only tools only.
 Only the gateway, its tests and this technical record changed. Historical
 engine files, auth keys, permissions, tool schemas, original prompts, runtime
 contracts, stored novels, sessions, memory and saves were not edited.
+
+
+Post-deployment verification through the installed ChatGPT plugin succeeded:
+`connectionStatus` returned `upstream.ready=true`, `health` returned `ok=true`,
+and `getRuntime` returned the original 1.9.2 manifest. All six runtime chunks
+were then read individually through the native plugin tools and matched the
+preserved local engine byte-for-byte. This supersedes the earlier native-call
+verification limitation above; physical iOS/Android testing remains unverified.
+No production novel, draft, session, memory, turn or audit was created or changed.
+The same private plugin identity and version 1.0.1 were retained.
