@@ -1,0 +1,39 @@
+from typing import Any, Dict
+
+from . import storage
+
+
+def get_character_bundle(session_id: str, character_id: str) -> Dict[str, Any]:
+    root = storage.SESSIONS_DIR / session_id
+    if not root.exists():
+        raise FileNotFoundError(session_id)
+
+    source = storage._read_json(root / "source.json", {})
+    cards = storage._load_cards(root, source)
+    card = next((item for item in cards if storage._card_id(item) == character_id), None)
+    if card is None:
+        raise KeyError(character_id)
+
+    state = storage._read_json(root / "state.json", {})
+    runtime = state.get("characters", {}) if isinstance(state.get("characters"), dict) else {}
+    character_state = runtime.get(character_id, {}) if isinstance(runtime.get(character_id), dict) else {}
+    memory = storage._normalise_memory(storage._read_json(root / "memory.json", {}))
+
+    return {
+        "character_id": character_id,
+        "card": card,
+        "current_state": character_state,
+        "pov_familiarity": character_state.get("pov_familiarity") if isinstance(character_state, dict) else None,
+        "personal_memory": storage._memory_bucket(memory, character_id),
+        "relationship_to_pov": storage._relationship_hint(state, character_id),
+        "instruction": (
+            "CARD is objective author context. PERSONAL_MEMORY is the authoritative source for what this character personally knows. "
+            "POV_FAMILIARITY is persistent identity continuity: known/acquainted means POV already knows this person and a first-time introduction is forbidden; "
+            "encountered means prior co-presence without guaranteed identity knowledge. When this registered character enters from offscreen, use this same card/ID and "
+            "describe a recognizable entrance consistent with the card instead of silently turning an anonymous newcomer into this person later. "
+            "RELATIONSHIP_TO_POV is this NPC's persistent directed attitude toward POV and must materially affect characterization: wording, tone, initiative, "
+            "willingness to approach or avoid, trust, suspicion, jealousy, warmth, hostility, physical distance, risk-taking, help, conflict and attention. "
+            "Do not invent POV->NPC feelings and do not use chronology, source canon, another character's memory or hidden card facts as this character's knowledge. "
+            "In the current scene the character may learn only what they personally see, hear, receive or are explicitly told while present."
+        ),
+    }
