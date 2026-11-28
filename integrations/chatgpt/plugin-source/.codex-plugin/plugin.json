@@ -1,0 +1,20 @@
+{
+  "apps": "./.app.json",
+  "author": {
+    "name": "App developer"
+  },
+  "description": "Private cloud MCP transport for the preserved Roman2.1AI engine on Amvera.",
+  "interface": {
+    "capabilities": [],
+    "category": "Other",
+    "defaultPrompt": null,
+    "developerName": "App developer",
+    "displayName": "Roman2.1AI",
+    "longDescription": "Private cloud MCP transport for the preserved Roman2.1AI engine on Amvera.",
+    "shortDescription": "Private cloud MCP transport for the preserved Roman2.1AI engine on Amvera.",
+    "websiteURL": "https://roman21ai.ioshi9212.chatgpt.site"
+  },
+  "name": "dev-107bf2f275208191b526c1bf83318f00",
+  "version": "1.0.1",
+  "skills": "./skills/"
+}

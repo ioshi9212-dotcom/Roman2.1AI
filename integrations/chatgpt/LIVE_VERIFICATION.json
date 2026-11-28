@@ -1,0 +1,18 @@
+{
+  "amvera_transport": {
+    "transport_version": "1",
+    "key_fingerprint": "683a0e667d8396ef6c35a65e48e77a68e89e3e7baee78b4850ba2dbb03d912bb",
+    "engine": "preserved",
+    "ownership": "enforced"
+  },
+  "anonymous_data_access_http": 401,
+  "runtime_matches_preserved_engine": true,
+  "runtime_chunks": 6,
+  "runtime_sha256": "b2f9ac3f08630cae4dd66886ffc6f3d076dffbbd4ff4255f13316d16811c0793",
+  "unowned_session_http": 404,
+  "mcp_oauth_required": true,
+  "mcp_service_discovery_http": 401,
+  "checked_at_utc": "2026-11-28T14:54:27Z",
+  "chatgpt_native_tool_invocation": "Requires a new chat; tools not loaded in the authoring conversation",
+  "real_ios_android_tested": false
+}

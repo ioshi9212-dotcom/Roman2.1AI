@@ -128,3 +128,24 @@ MCP/tool approvals, current model behavior and platform content limits remain
 controlled by ChatGPT. A plugin cannot guarantee identical historical text
 generation or bypass platform restrictions. This does not justify changing
 the preserved engine contracts.
+
+## Publication result
+
+The private personal plugin Roman2.1AI was provisioned by Sites, installed,
+and updated to version 1.0.1 with the original instructions and all ten
+runtime files. `PLUGIN_RELEASE.json` records its exact identity. Read-back
+confirmed the skill and references are present in the saved release.
+
+The Amvera auto-deployment picked up the signed wrapper. Anonymous `/novels`
+returns 401. Signed runtime manifest and all six individual runtime chunks
+were read from the live server and matched the preserved local engine payload.
+Unknown/unowned session access returns 404. See `LIVE_VERIFICATION.json`.
+
+The cloud publication succeeded with MCP provisioning. The gateway implements
+29 tools (tested locally against its real build). A Site service token cannot
+substitute for the user's MCP OAuth connection: direct service-token MCP
+discovery returned 401, and this protection was retained. Newly installed
+tools did not load into the authoring chat, so an actual authenticated
+ChatGPT tool invocation and physical iOS/Android use remain unverified.
+Start a new ChatGPT chat, select Roman2.1AI, complete Connect if offered, and
+call `connectionStatus` before beginning a player novel.
