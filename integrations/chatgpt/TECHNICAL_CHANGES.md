@@ -201,3 +201,11 @@ Regression tests cover all five readers, large Cyrillic/emoji payloads, exact
 round trips in both representations, empty chunks and the out-of-range error.
 This addresses client serialization compatibility; it does not assert that
 an undocumented client size limit was the root cause.
+
+Published as plugin version 1.0.2 with unchanged identity. Native installed-plugin
+checks returned all six chunks in BOTH TextContent and structuredContent,
+identical to the preserved engine: 12000+12000+12000+12000+12000+4771 = 64771
+Unicode characters. Index 6 still returns the original out-of-range error.
+This verifies the tool chain in the authoring Work chat; a separate ordinary
+ChatGPT client UI test is not claimed. The other four chunk readers were
+covered by mocked transport tests without creating live gameplay data.

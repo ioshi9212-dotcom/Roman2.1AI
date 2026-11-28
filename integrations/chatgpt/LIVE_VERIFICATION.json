@@ -38,5 +38,23 @@
   },
   "redirect_fix_source_commit": "8cdf76739a0e114713955a24a38461ca6bb55fad",
   "redirect_fix_deployment_id": "appgdep_6b0af07cf8d881918bf80e5ab77c4e81",
-  "live_gameplay_writes_performed": false
+  "live_gameplay_writes_performed": false,
+  "chunk_serialization_fix": {
+    "plugin_version": "1.0.2",
+    "source_commit": "99beb1df9d7d9987b1e2e0e3dbe2a8be6f213391",
+    "native_text_and_structured_content_match_original": true,
+    "runtime_chunk_unicode_lengths": [
+      12000,
+      12000,
+      12000,
+      12000,
+      12000,
+      4771
+    ],
+    "runtime_total_unicode_chars": 64771,
+    "out_of_range_error_preserved": true,
+    "other_four_readers": "Large payload round-trip tested locally with mocked upstream; no live game sessions created",
+    "ordinary_chat_ui_separately_verified": false,
+    "checked_at_utc": "2026-11-28T15:43:23Z"
+  }
 }
