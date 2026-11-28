@@ -4,7 +4,7 @@ info:
   version: 1.9.3
   description: Persistent isolated novel sessions with scene-scoped working context, transactional persistence, recovery, safe last-turn rollback and 15-turn audits.
 servers:
-  - url: https://romanai-production-0fdb.up.railway.app
+  - url: https://roman21ai-yumikofv.mia0.amvera.tech
 components:
   schemas:
     NovelDraftCreate:

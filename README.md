@@ -1,18 +1,18 @@
 # roman_ai
 
-Backend for a persistent interactive novel generator using Railway Volume + Custom GPT Actions.
+Backend for a persistent interactive novel generator using Amvera persistent storage + Custom GPT Actions.
 
-## Railway
+## Amvera
 
-Deploy this repository as a Railway service.
+Deploy this repository as an Amvera Python/Pip application.
 
-Attach a Railway Volume mounted at:
+The Amvera persistent storage is mounted at:
 
 `/data`
 
 The app uses `DATA_DIR=/data` by default.
 
-Start command is defined in `railway.json`.
+Start command is defined in `amvera.yml`.
 
 Health check:
 
@@ -20,7 +20,7 @@ Health check:
 
 FastAPI OpenAPI schema for Custom GPT Actions:
 
-`https://YOUR-RAILWAY-DOMAIN/openapi.json`
+`https://roman21ai-yumikofv.mia0.amvera.tech/openapi.json`
 
 ## Persistent data
 
@@ -44,7 +44,7 @@ Each session keeps:
 
 ## Turn cycle
 
-Every gameplay turn uses a lossless chunked turn packet and is written back to the same Railway session.
+Every gameplay turn uses a lossless chunked turn packet and is written back to the same persistent session.
 
 Every 15 turns an audit is mandatory before the next gameplay turn. The audit is also chunked and contains the exact 15-turn range plus complete persistent context.
 
